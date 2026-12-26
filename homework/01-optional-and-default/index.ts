@@ -12,11 +12,12 @@
 // haha
 // hahaha
 
-function greet(name: string, title: string): string {
+
+function greet(name: string, title?: string): string {
   return title ? title + " " + name : name;
 }
 
-function repeat(text: string, times: number): string {
+function repeat(text: string, times: number = 2): string {
   return text.repeat(times);
 }
 
@@ -24,3 +25,4 @@ console.log(greet("Ana"));
 console.log(greet("Ana", "Dr."));
 console.log(repeat("ha"));
 console.log(repeat("ha", 3));
+

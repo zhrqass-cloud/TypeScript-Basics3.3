@@ -10,13 +10,17 @@
 // Ana: Muscat
 // Max: unknown
 
+
 interface User {
   name: string;
   address?: { city: string };
 }
 
-const users: User[] = [{ name: "Ana", address: { city: "Muscat" } }, { name: "Max" }];
+const users: User[] = [
+  { name: "Ana", address: { city: "Muscat" } },
+  { name: "Max" }
+];
 
 users.forEach((u) => {
-  console.log(u.name + ": " + u.address.city);
+  console.log(u.name + ": " + (u.address?.city ?? "unknown"));
 });

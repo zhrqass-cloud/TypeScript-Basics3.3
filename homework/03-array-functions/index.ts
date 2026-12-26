@@ -13,6 +13,7 @@
 // Update
 // none
 
+
 interface Post {
   id: number;
   author: string;
@@ -26,7 +27,23 @@ const posts: Post[] = [
   { id: 3, author: "Ana", title: "Update", createdAt: "2026-12-22" },
 ];
 
-// your code
+function getTitles(posts: Post[]): string[] {
+  return posts.map(post => post.title);
+}
+
+function findByAuthor(posts: Post[], author: string): Post[] {
+  return posts.filter(post => post.author === author);
+}
+
+function newest(posts: Post[]): Post | undefined {
+  if (posts.length === 0) {
+    return undefined;
+  }
+
+  return posts.reduce((latest, post) =>
+    post.createdAt > latest.createdAt ? post : latest
+  );
+}
 
 console.log(getTitles(posts).join(", "));
 console.log(findByAuthor(posts, "Ana").length);

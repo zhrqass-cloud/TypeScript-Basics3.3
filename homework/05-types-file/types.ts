@@ -10,3 +10,13 @@
 // Pen: 2 USD
 
 // Write and export the types here.
+
+
+
+export interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+export type Currency = "OMR" | "USD";

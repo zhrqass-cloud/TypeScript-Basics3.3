@@ -12,6 +12,7 @@
 // 1
 // Learn TypeScript
 
+
 type Priority = "low" | "medium" | "high";
 
 interface Todo {
@@ -21,9 +22,38 @@ interface Todo {
   priority: Priority;
 }
 
-// your code
+function addTodo(
+  todos: Todo[],
+  title: string,
+  priority: Priority
+): Todo[] {
+  const newTodo: Todo = {
+    id: todos.length + 1,
+    title,
+    done: false,
+    priority,
+  };
+
+  return [...todos, newTodo];
+}
+
+function toggleTodo(todos: Todo[], id: number): Todo[] {
+  return todos.map((todo) =>
+    todo.id === id
+      ? { ...todo, done: !todo.done }
+      : todo
+  );
+}
+
+function filterByPriority(
+  todos: Todo[],
+  priority: Priority
+): Todo[] {
+  return todos.filter((todo) => todo.priority === priority);
+}
 
 let todos: Todo[] = [];
+
 todos = addTodo(todos, "Learn TypeScript", "high");
 todos = addTodo(todos, "Buy milk", "low");
 todos = toggleTodo(todos, 1);

@@ -29,6 +29,110 @@
 
 // Steps 2 to 9: write the functions here.
 
+
+type Status = "available" | "borrowed";
+
+interface Book {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  status: Status;
+  borrowedBy?: string;
+}
+
+// Step 2: Add a book
+function addBook(
+  books: Book[],
+  title: string,
+  author: string,
+  year: number
+): Book[] {
+  const newBook: Book = {
+    id: books.length + 1,
+    title,
+    author,
+    year,
+    status: "available",
+  };
+
+  return [...books, newBook];
+}
+
+// Step 3: Find books by author
+function findByAuthor(books: Book[], author: string): Book[] {
+  return books.filter((book) => book.author === author);
+}
+
+// Step 4: Find a book by ID
+function findById(books: Book[], id: number): Book | undefined {
+  return books.find((book) => book.id === id);
+}
+
+// Step 5: Borrow a book
+function borrowBook(
+  books: Book[],
+  id: number,
+  person: string
+): Book[] {
+  const book = findById(books, id);
+
+  if (!book || book.status === "borrowed") {
+    return books;
+  }
+
+  return books.map((book) =>
+    book.id === id
+      ? { ...book, status: "borrowed", borrowedBy: person }
+      : book
+  );
+}
+
+// Step 6: Return a book
+function returnBook(books: Book[], id: number): Book[] {
+  return books.map((book) =>
+    book.id === id
+      ? { ...book, status: "available", borrowedBy: undefined }
+      : book
+  );
+}
+
+// Step 7: Count books by status
+function countByStatus(books: Book[]): Record<Status, number> {
+  const counts: Record<Status, number> = {
+    available: 0,
+    borrowed: 0,
+  };
+
+  for (const book of books) {
+    counts[book.status]++;
+  }
+
+  return counts;
+}
+
+// Step 8: Describe a book
+function describe(book: Book): string {
+  if (book.status === "borrowed") {
+    return `${book.title} by ${book.author} (${book.year}) - borrowed by ${book.borrowedBy ?? "unknown"}`;
+  }
+
+  return `${book.title} by ${book.author} (${book.year}) - available`;
+}
+
+// Step 9: Find the oldest book
+function oldest(books: Book[]): Book | undefined {
+  if (books.length === 0) {
+    return undefined;
+  }
+
+  return books.reduce((oldestBook, book) =>
+    book.year < oldestBook.year ? book : oldestBook
+  );
+}
+
+// Do not change the code below
+
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);
 books = addBook(books, "Emma", "Jane Austen", 1815);
